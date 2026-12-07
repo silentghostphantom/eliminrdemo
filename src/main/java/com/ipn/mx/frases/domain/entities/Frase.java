@@ -21,7 +21,7 @@ import java.io.Serializable;
 public class Frase implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long id;        // ← Debe ser Long (wrapper), NO long
     @Column(name = "texto", length = 500, nullable = false)
     private String texto;
     @Column(name = "autor", length = 100, nullable = false)
