@@ -39,6 +39,11 @@ public class FraseController {
     @PostMapping("/frase")
     @ResponseStatus(HttpStatus.CREATED)
     public Frase save(@RequestBody Frase frase) {
+        // Solución principal: Forzar null si es una creación
+        if (frase.getId() != null || frase.getId() <= 0) {
+            frase.setId(null);           // Muuuuuuuuy importante
+        }
+
         return servicio.save(frase);
     }
 
