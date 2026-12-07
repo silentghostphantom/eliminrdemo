@@ -45,7 +45,7 @@ public class FraseServiceImpl implements FraseService {
     public Frase save(Frase frase) {
 
         // Solución principal: Forzar null si es una creación
-        if (frase.getId() == null || frase.getId() <= 0) {
+        if (frase.getId() != null || frase.getId() <= 0) {
             frase.setId(null);           // Muuuuuuuuy importante
         }
 
